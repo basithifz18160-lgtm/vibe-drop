@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secret Vibe Drop — Tap to Open</title>
-    <script>(function(s){s.dataset.zone='12501246',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
     <script>(function(s){s.dataset.zone='12501275',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Syne:wght@800&display=swap');
@@ -565,6 +565,7 @@
         .hidden { display: none !important; }
     </style>
 </head>
+    
 <body>
 
 <div class="app-shell">
@@ -1143,13 +1144,15 @@
 
         const finalLink = `${baseUrl}?n=${encodeURIComponent(name)}&t=${encodeURIComponent(tag)}&s=${encodeURIComponent(sender)}${uploadedUrl ? '&p=' + encodeURIComponent(uploadedUrl) : ''}`;
 
-        run5SecAd("GENERATING YOUR PRANK LINK...", () => {
-            document.getElementById('screen-create').classList.remove('hidden');
-            document.getElementById('share-url-input').value = finalLink;
-            document.getElementById('share-box').classList.remove('hidden');
-            btn.innerText = "⚡ Generate Link";
-            btn.disabled = false;
-        });
+        
+                    document.getElementById('screen-create').classList.remove('hidden');
+        document.getElementById('share-url-input').value = finalLink;
+        document.getElementById('share-box').classList.remove('hidden');
+        btn.innerText = "⚡ Generate Link";
+        btn.disabled = false;
+        startAdUnlockGate();
+
+        
     }
 
     function previewCreatedCard() {
@@ -1166,7 +1169,79 @@
         const msg = `🎁 Yo ${name}, ${sender} created a special card for you! Tap to open 👉 ${link}`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
     }
-</script>
+    let monetagVignetteLoaded = false;
 
+function startAdUnlockGate() {
+  const modal = document.getElementById('adUnlockModal');
+  const timerText = document.getElementById('unlockTimerText');
+  const unlockBtn = document.getElementById('unlockCloseBtn');
+
+    // 1. Fire Monetag Vignette Banner dynamically on Generate Link click
+  if (!monetagVignetteLoaded) {
+    monetagVignetteLoaded = true;
+    (function(s){
+      s.dataset.zone = '12501246';
+      s.src = 'https://n6wxm.com/vignette.min.js';
+    })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+  }
+
+
+  // 2. Show 15-second lock screen
+  let secondsLeft = 15;
+  modal.style.display = 'flex';
+  unlockBtn.disabled = true;
+  unlockBtn.style.background = '#334155';
+  unlockBtn.style.color = '#94a3b8';
+  unlockBtn.style.cursor = 'not-allowed';
+  unlockBtn.textContent = `Wait ${secondsLeft}s to Unlock Link...`;
+
+  const countdown = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft > 0) {
+      timerText.innerHTML = `Link unlocks in <strong style="color:#fff;">${secondsLeft}s</strong>`;
+      unlockBtn.textContent = `Wait ${secondsLeft}s to Unlock Link...`;
+    } else {
+      clearInterval(countdown);
+      timerText.innerHTML = `<strong style="color:#00f5d4;">Your Secret Link is Ready!</strong>`;
+      unlockBtn.disabled = false;
+      unlockBtn.style.background = '#00f5d4';
+      unlockBtn.style.color = '#050a12';
+      unlockBtn.style.cursor = 'pointer';
+      unlockBtn.textContent = '🔓 Show My Shareable Link';
+      unlockBtn.onclick = () => {
+        modal.style.display = 'none';
+      };
+    }
+  }, 1000);
+}
+    
+</script>
+<!-- 15-Second Ad Unlock Overlay -->
+<div id="adUnlockModal" style="display:none; position:fixed; inset:0; background:rgba(5,10,18,0.96); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+  <div style="background:#122b46; border:1px solid rgba(0,245,212,0.35); border-radius:16px; padding:20px; width:100%; max-width:360px; box-shadow:0 12px 40px rgba(0,0,0,0.8);">
+    <div style="font-size:12px; letter-spacing:1.5px; color:#00f5d4; font-weight:700; text-transform:uppercase;">Sponsor Unlock</div>
+    <h3 style="margin:6px 0 4px; font-size:18px; color:#fff;">Preparing Your Secret Link...</h3>
+    <p id="unlockTimerText" style="font-size:13px; color:#94a3b8; margin-bottom:14px;">Link unlocks in <strong style="color:#fff;">15s</strong></p>
+
+    <!-- 300x250 Adsterra Slot Inside Unlock Screen -->
+    <div id="unlockAdBox" style="width:300px; height:250px; margin:0 auto 14px; background:#091626; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+      <script>
+  atOptions = {
+    'key' : 'd4e598e6cf9679f5413d40538d03fa9e',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/d4e598e6cf9679f5413d40538d03fa9e"></script>
+    </div>
+
+    <button id="unlockCloseBtn" disabled style="width:100%; padding:12px; border:none; border-radius:10px; font-weight:800; font-size:14px; background:#334155; color:#94a3b8; cursor:not-allowed;">
+      Wait 15s to Unlock Link...
+    </button>
+  </div>
+</div>
+    
 </body>
 </html>
