@@ -1169,79 +1169,79 @@
         const msg = `🎁 Yo ${name}, ${sender} created a special card for you! Tap to open 👉 ${link}`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
     }
-    let monetagVignetteLoaded = false;
+      function startAdUnlockGate() {
+    const modal = document.getElementById('adUnlockModal');
+    const timerText = document.getElementById('unlockTimerText');
+    const sponsorBtn = document.getElementById('sponsorVisitBtn');
+    const unlockBtn = document.getElementById('unlockCloseBtn');
 
-function startAdUnlockGate() {
-  const modal = document.getElementById('adUnlockModal');
-  const timerText = document.getElementById('unlockTimerText');
-  const unlockBtn = document.getElementById('unlockCloseBtn');
+    let timerStarted = false;
+    let secondsLeft = 15;
+    modal.style.display = 'flex';
 
-    // 1. Fire Monetag Vignette Banner dynamically on Generate Link click
-  if (!monetagVignetteLoaded) {
-    monetagVignetteLoaded = true;
-    (function(s){
-      s.dataset.zone = '12501246';
-      s.src = 'https://n6wxm.com/vignette.min.js';
-    })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
-  }
+    timerText.innerHTML = `Tap the button below, wait <strong>15 seconds</strong> on that page, and come back here to generate your link.`;
+    sponsorBtn.textContent = 'Click and wait for 15 sec in that page and back in 15 sec to generate link';
+    sponsorBtn.style.background = '#ffbe0b';
+    sponsorBtn.style.color = '#050a12';
 
+    unlockBtn.disabled = true;
+    unlockBtn.style.background = '#334155';
+    unlockBtn.style.color = '#94a3b8';
+    unlockBtn.style.cursor = 'not-allowed';
+    unlockBtn.textContent = '🔒 Tap Button Above First';
 
-  // 2. Show 15-second lock screen
-  let secondsLeft = 15;
-  modal.style.display = 'flex';
-  unlockBtn.disabled = true;
-  unlockBtn.style.background = '#334155';
-  unlockBtn.style.color = '#94a3b8';
-  unlockBtn.style.cursor = 'not-allowed';
-  unlockBtn.textContent = `Wait ${secondsLeft}s to Unlock Link...`;
+    sponsorBtn.onclick = () => {
+      if (timerStarted) return;
+      timerStarted = true;
+      sponsorBtn.textContent = '✅ Opened — Wait 15s on that page & come back';
+      sponsorBtn.style.background = '#1e293b';
+      sponsorBtn.style.color = '#00f5d4';
 
-  const countdown = setInterval(() => {
-    secondsLeft--;
-    if (secondsLeft > 0) {
-      timerText.innerHTML = `Link unlocks in <strong style="color:#fff;">${secondsLeft}s</strong>`;
-      unlockBtn.textContent = `Wait ${secondsLeft}s to Unlock Link...`;
-    } else {
-      clearInterval(countdown);
-      timerText.innerHTML = `<strong style="color:#00f5d4;">Your Secret Link is Ready!</strong>`;
-      unlockBtn.disabled = false;
-      unlockBtn.style.background = '#00f5d4';
-      unlockBtn.style.color = '#050a12';
-      unlockBtn.style.cursor = 'pointer';
-      unlockBtn.textContent = '🔓 Show My Shareable Link';
-      unlockBtn.onclick = () => {
-        modal.style.display = 'none';
-      };
-    }
-  }, 1000);
-}
+      const countdown = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft > 0) {
+          timerText.innerHTML = `Wait on that page... generating link in <strong style="color:#00f5d4;">${secondsLeft}s</strong>`;
+          unlockBtn.textContent = `⏳ Wait & Return in ${secondsLeft}s...`;
+        } else {
+          clearInterval(countdown);
+          timerText.innerHTML = `<strong style="color:#00f5d4;">Done!</strong> Your generated link is ready.`;
+          unlockBtn.disabled = false;
+          unlockBtn.style.background = '#00f5d4';
+          unlockBtn.style.color = '#050a12';
+          unlockBtn.style.cursor = 'pointer';
+          unlockBtn.textContent = '🔓 Show My Generated Link';
+          unlockBtn.onclick = () => {
+            modal.style.display = 'none';
+          };
+        }
+      }, 1000);
+    };
+      }
+    
     
 </script>
-<!-- 15-Second Ad Unlock Overlay -->
+<!-- 15-Second Sponsor Visit Unlock Overlay -->
 <div id="adUnlockModal" style="display:none; position:fixed; inset:0; background:rgba(5,10,18,0.96); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
-  <div style="background:#122b46; border:1px solid rgba(0,245,212,0.35); border-radius:16px; padding:20px; width:100%; max-width:360px; box-shadow:0 12px 40px rgba(0,0,0,0.8);">
-    <div style="font-size:12px; letter-spacing:1.5px; color:#00f5d4; font-weight:700; text-transform:uppercase;">Sponsor Unlock</div>
-    <h3 style="margin:6px 0 4px; font-size:18px; color:#fff;">Preparing Your Secret Link...</h3>
-    <p id="unlockTimerText" style="font-size:13px; color:#94a3b8; margin-bottom:14px;">Link unlocks in <strong style="color:#fff;">15s</strong></p>
+  <div style="background:#122b46; border:1px solid rgba(0,245,212,0.35); border-radius:16px; padding:22px; width:100%; max-width:360px; box-shadow:0 12px 40px rgba(0,0,0,0.8);">
+    <div style="font-size:12px; letter-spacing:1.5px; color:#00f5d4; font-weight:700; text-transform:uppercase;">Link Generator</div>
+    <h3 style="margin:8px 0 6px; font-size:19px; color:#fff;">One Step to Generate Link</h3>
+    <p id="unlockTimerText" style="font-size:13px; color:#cbd5e1; line-height:1.5; margin-bottom:16px;">
+      Tap the button below, wait <strong>15 seconds</strong> on that page, and come back here to generate your link.
+    </p>
 
-    <!-- 300x250 Adsterra Slot Inside Unlock Screen -->
-    <div id="unlockAdBox" style="width:300px; height:250px; margin:0 auto 14px; background:#091626; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-      <script>
-  atOptions = {
-    'key' : 'd4e598e6cf9679f5413d40538d03fa9e',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/d4e598e6cf9679f5413d40538d03fa9e"></script>
-    </div>
+    <!-- Monetag Direct Link Button -->
+    <a id="sponsorVisitBtn" href="https://uplcm.com/4/12503267" target="_blank" rel="noopener noreferrer"
+       style="display:block; width:100%; padding:13px 10px; margin-bottom:12px; border-radius:10px; font-weight:800; font-size:14px; line-height:1.35; background:#ffbe0b; color:#050a12; text-decoration:none; box-shadow:0 4px 15px rgba(255,190,11,0.35);">
+      Click and wait for 15 sec in that page and back in 15 sec to generate link
+    </a>
 
+    <!-- Locked Unlock Button -->
     <button id="unlockCloseBtn" disabled style="width:100%; padding:12px; border:none; border-radius:10px; font-weight:800; font-size:14px; background:#334155; color:#94a3b8; cursor:not-allowed;">
-      Wait 15s to Unlock Link...
+      🔒 Tap Button Above First
     </button>
   </div>
 </div>
+    
     
 </body>
 </html>
